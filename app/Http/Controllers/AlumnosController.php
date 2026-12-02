@@ -12,8 +12,6 @@ use App\Nota;
 class AlumnosController extends Controller
 {
     public function getAlumnos(){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $alumnos=Alumno::select('*')->get()->load('curso');
         if(count($alumnos)==0){
             $data=array(
@@ -30,8 +28,6 @@ class AlumnosController extends Controller
     }
 
     public function getAlumno($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $alumno=Alumno::select('*')->where('id',$id)->get()
      //   ->load('curso')
         ;
@@ -52,8 +48,6 @@ class AlumnosController extends Controller
     }
 
     public function inscribirAlumno(Request $request){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $json=$request->input('json',null);
         $params=json_decode($json);
         $doc=$params->dni;
@@ -149,8 +143,6 @@ class AlumnosController extends Controller
     }
 
     public function getInscripciones($dni){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
         $historico=HistoricoInscripciones::select('*')->where('dni',$dni)->get();
         
@@ -163,8 +155,6 @@ class AlumnosController extends Controller
     }
 
     public function reinscribir($id_alumno, $id_curso){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
       //  $curso=Curso::select('*')->where('id',$id_curso)->get();
 
@@ -201,8 +191,6 @@ class AlumnosController extends Controller
     }
 
     public function getNotas($id_alumno){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
         $notas=Nota::select('*')->where('id_alumno',$id_alumno)->get();
 

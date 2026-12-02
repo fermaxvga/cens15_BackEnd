@@ -9,8 +9,6 @@ use App\Curso;
 class MateriaController extends Controller
 {
     public function saveMateria(Request $request){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $json=$request->input('json',null);
         $params=json_decode($json);
      
@@ -48,8 +46,6 @@ class MateriaController extends Controller
     }
 
     public function getMaterias(){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         
         $materias=Materia::select('*')->get()->load('curso');
 
@@ -68,8 +64,6 @@ class MateriaController extends Controller
     }
 
     public function updateMateria(Request $request, $id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
         $json=$request->input('json',null);
 
@@ -101,8 +95,6 @@ class MateriaController extends Controller
     }
 
     public function getMateriaById($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $materia=Materia::select('*')->where('id',$id)->get();
         $data=array(
             'materia'=>$materia,
@@ -113,8 +105,6 @@ class MateriaController extends Controller
 
 
     public function deleteMateria($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
         $materia=Materia::select('*')->where('id',$id)->delete();
 

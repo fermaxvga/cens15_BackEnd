@@ -13,8 +13,6 @@ use App\UserPrecarga;
 class UserSgaController extends Controller
 {
     public function register(Request $request){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 //dd($request);
         $json=$request->input('json',null);
         $params=json_decode($json);
@@ -68,8 +66,6 @@ class UserSgaController extends Controller
     }
 
     public function validarDni($dni){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
 
         $dni=ValidarDni::select('*')->where('dni',$dni)->get();
      //   dd($dni[0]['status']);
@@ -98,8 +94,6 @@ class UserSgaController extends Controller
     }
 
     public function updateUser(Request $request,$id){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
         $json=$request->input('json',null);
         $params=json_decode($json);
 
@@ -133,8 +127,6 @@ class UserSgaController extends Controller
     }
 
     public function login(Request $request){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
 
         $jwtAuth=new JwtAuth();
         //Recibir Post
@@ -163,8 +155,6 @@ class UserSgaController extends Controller
 
 
     public function getUsers(){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
         $users=User::select('*')->get()->load('role');
         
         $data=array(
@@ -175,8 +165,6 @@ class UserSgaController extends Controller
     }
 
     public function getUser($id){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
         $user=User::select('*')->where('id',$id)->get()->load('role');
         $data=array(
             'user'=>$user,
@@ -186,8 +174,6 @@ class UserSgaController extends Controller
     }
 
     public function precargarUsuario(Request $request){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
 
         $json=$request->input('json',null);
         
@@ -222,8 +208,6 @@ class UserSgaController extends Controller
     }
 
     public function getPrecargados(){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
 
         $precargados=UserPrecarga::select('id','dni','status')->orderBy('status')->get();
 
@@ -236,8 +220,6 @@ class UserSgaController extends Controller
     }
 
     public function deletePrecargados($id){
-        header('Access-Control-Allow-Origin', '*');
-        header('Access-Control-Allow-Methods', '*');
 
         $precargado=UserPrecarga::select('*')->where('id',$id)->delete();
 

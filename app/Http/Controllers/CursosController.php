@@ -15,8 +15,6 @@ class CursosController extends Controller
 {
     public function getCursos(){
         //Obtiene cursos completos con todos sus atributos
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $cursos=Curso::select('*')->orderBy('curso')->get();
         if(count($cursos)==0){  
             $data=array(
@@ -33,8 +31,6 @@ class CursosController extends Controller
     }
     public function getNroCursos(){
         //Obtiene los número de cursos
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $nroCursos=CursoNumero::select('*')->get();
         if(count($nroCursos)==0){
             $data=array(
@@ -52,8 +48,6 @@ class CursosController extends Controller
 
     public function getDivisiones(){
         //Obtiene la división del curso, A,B,C
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $divisiones=CursoDivision::select('*')->get(); 
         if(count($divisiones)==0){
             $data=array(
@@ -71,8 +65,6 @@ class CursosController extends Controller
 
     public function getEspecialidades(){
         //Obtiene las especialidades. 
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $especialidades=CursoEspecialidad::select('*')->get();
         if(count($especialidades)==0){
             $data=array(
@@ -90,8 +82,6 @@ class CursosController extends Controller
 
     public function getModalidad(){
         //Obtiene la modalidad, adolescentes, adultos, etc..
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $modalidad=CursoModalidad::select('*')->get();
         if(count($modalidad)==0){
             $data=array(
@@ -108,8 +98,6 @@ class CursosController extends Controller
     }
 
     public function saveCurso(Request $request){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $json=$request->input('json',null);
         $params=json_decode($json);
         $curso=new Curso();
@@ -140,8 +128,6 @@ class CursosController extends Controller
 
 
     public  function updateCurso(Request $request,$id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $json=$request->input('json',null);
         $params=json_decode($json);
         //Controlar si el curso no existe....
@@ -164,8 +150,6 @@ class CursosController extends Controller
     }
 
     public  function getCurso($curso, $division){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $curso=$curso.'°';
         $curso=Curso::select('*')->where('curso',$curso)->where('division',$division)->get();
         if(count($curso)==0){
@@ -184,8 +168,6 @@ class CursosController extends Controller
     }
 
     public  function getCursoById($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $curso=Curso::select('*')->where('id',$id)->get();
         if(count($curso)==0){
             $data=array(
@@ -203,8 +185,6 @@ class CursosController extends Controller
     }
 
     public function deleteCurso($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $curso=Curso::select('*')->where('id',$id)->delete();
         $data=array(
             'message'=>'Curso eliminado',
@@ -215,8 +195,6 @@ class CursosController extends Controller
 
 
     public function materiasPorCurso($id){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $materias=Materia::select('*')->where('id_curso',$id)->get();
         $data=array(
             'materias'=>$materias,

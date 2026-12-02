@@ -13,8 +13,6 @@ use App\Nota;
 class NotasController extends Controller
 {
     public function getNotas($id_alumno){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
 
     //   $notas=Nota::select('*')->where('id_alumno',$id_alumno)->get()->load('curso')->load('materia')->groupBy('id_curso');
       //  ->groupBy('id_curso');
@@ -47,8 +45,6 @@ class NotasController extends Controller
     }
 
     public function insertarNota(Request $request){
-        header('Access-Control-Allow-Origin','*');
-        header('Access-Control-Allow-Methods','*');
         $json=$request->input('json',null);
         $params=json_decode($json);
         $id=$params->id; 
